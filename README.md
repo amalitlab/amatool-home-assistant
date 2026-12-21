@@ -6,12 +6,12 @@ the Home Assistant REST API — deterministically, without an LLM in the loop
 per call. The eighth tool in the `amatool-*` family, deployed on the
 internal-only pdf/mcp rails.
 
-Companion project: [ha-amalit](https://github.com/hadron-memory/ha-hadron),
+Companion project: [ha-hadron](https://github.com/amalitlab/ha-hadron),
 the Home-Assistant-side custom component (HA → Amalit triggering, run-result
 events). This tool covers the other direction: **runs acting on / reading
 from Home Assistant**.
 
-## Design (Amalit-blind boundary, cor:int:030:01)
+## Design (Hadron-blind boundary, cor:int:030:01)
 
 amalit-server owns the registry (`HomeAssistantInstance`: base URL +
 encrypted long-lived access token, org-scoped), walks the policy chain
