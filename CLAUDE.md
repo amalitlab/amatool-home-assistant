@@ -12,7 +12,7 @@ between requests.
 Design + scope: [README.md](README.md). Core-side integration:
 amalit-server `src/lib/haToolClient.ts`, `src/lib/homeAssistant.ts`,
 `src/lib/runner/tools/haTools.ts`. Plan: amalit-server#640. HA-side
-companion (inbound direction): github.com/hadron-memory/ha-hadron.
+companion (inbound direction): github.com/amalitlab/ha-hadron.
 
 ## Commands
 
