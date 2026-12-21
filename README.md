@@ -1,23 +1,23 @@
-# hadrontool-home-assistant
+# amatool-home-assistant
 
-Hadron capability tool for [Home Assistant](https://www.home-assistant.io/):
-a **stateless, DB-less** bridge that lets hadron-server's headless runs call
+Amalit capability tool for [Home Assistant](https://www.home-assistant.io/):
+a **stateless, DB-less** bridge that lets amalit-server's headless runs call
 the Home Assistant REST API — deterministically, without an LLM in the loop
-per call. The eighth tool in the `hadrontool-*` family, deployed on the
+per call. The eighth tool in the `amatool-*` family, deployed on the
 internal-only pdf/mcp rails.
 
-Companion project: [ha-hadron](https://github.com/hadron-memory/ha-hadron),
-the Home-Assistant-side custom component (HA → Hadron triggering, run-result
+Companion project: [ha-amalit](https://github.com/hadron-memory/ha-hadron),
+the Home-Assistant-side custom component (HA → Amalit triggering, run-result
 events). This tool covers the other direction: **runs acting on / reading
 from Home Assistant**.
 
-## Design (Hadron-blind boundary, cor:int:030:01)
+## Design (Amalit-blind boundary, cor:int:030:01)
 
-hadron-server owns the registry (`HomeAssistantInstance`: base URL +
+amalit-server owns the registry (`HomeAssistantInstance`: base URL +
 encrypted long-lived access token, org-scoped), walks the policy chain
 (`tool.ha__<slug>__<op>`), and decrypts the token per call. This tool sees
 `{ baseUrl, accessToken, ...args }` per request and holds **no state, no
-database, no Hadron identifiers**.
+database, no Amalit identifiers**.
 
 ## Operations
 
@@ -35,7 +35,7 @@ capability listing).
 
 ## Error contract
 
-Stable typed codes (hadron-server's `haToolClient` passes them through):
+Stable typed codes (amalit-server's `haToolClient` passes them through):
 `validation_error`, `private_network_blocked`, `upstream_unreachable`,
 `upstream_timeout`, `ha_auth_failed`, `ha_not_found`, `ha_error`.
 
@@ -46,7 +46,7 @@ Stable typed codes (hadron-server's `haToolClient` passes them through):
 | `PORT` | `8080` | Listen port |
 | `HA_TOOL_TOKEN` | — | Shared bearer gating `/ops/*` + `/info`. **Required in production.** |
 | `HA_TOOL_REQUEST_TIMEOUT_MS` | `25000` | Per-request budget for one HA API call. Keep below core's haToolClient timeout. |
-| `HA_TOOL_ALLOW_PRIVATE_NETWORKS` | unset | SSRF posture. **Unset on the hosted platform** (the tool shares a Docker network with internal services). Setting `true` is a SUPPORTED posture for self-hosted single-tenant deployments where Hadron runs on the same LAN as Home Assistant. Also permits plain `http://` upstreams (LAN use); when unset, upstreams must be `https://`. |
+| `HA_TOOL_ALLOW_PRIVATE_NETWORKS` | unset | SSRF posture. **Unset on the hosted platform** (the tool shares a Docker network with internal services). Setting `true` is a SUPPORTED posture for self-hosted single-tenant deployments where Amalit runs on the same LAN as Home Assistant. Also permits plain `http://` upstreams (LAN use); when unset, upstreams must be `https://`. |
 | `HA_TOOL_MAX_RESPONSE_BYTES` | `8388608` (8 MiB) | Hard cap on bytes read from an upstream HA response body. Over the cap → `ha_error`. |
 | `MAX_BODY_SIZE` | `1mb` | Express JSON body limit |
 

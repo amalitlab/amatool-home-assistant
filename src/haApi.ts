@@ -2,7 +2,7 @@
  * The Home Assistant REST API client — the tool's upstream side. One
  * fetch wrapper (SSRF guard + timeout + typed error mapping) and one
  * function per supported operation. Deterministic passthroughs: no LLM,
- * no retries, no interpretation — hadron-server's run kernel decides
+ * no retries, no interpretation — amalit-server's run kernel decides
  * what a result means.
  *
  * Response bounding happens HERE as well as in core (defense in depth):

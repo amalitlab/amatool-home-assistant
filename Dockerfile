@@ -1,13 +1,13 @@
-# hadrontool-home-assistant — Home Assistant capability tool.
+# amatool-home-assistant — Home Assistant capability tool.
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
-# `komodo_default` network. The service is INTERNAL-ONLY — hadron-server
+# `komodo_default` network. The service is INTERNAL-ONLY — amalit-server
 # reaches it by container name at http://hadrontool-home-assistant:8080,
 # and the tool initiates every upstream connection itself, so NO route
-# needs public ingress (the hadrontool-pdf/mcp deployment shape).
+# needs public ingress (the amatool-pdf/mcp deployment shape).
 #
 # Secrets are injected at runtime by Doppler (`doppler run --`), matching
-# the other Hadron services — Komodo sets only DOPPLER_TOKEN.
+# the other Amalit services — Komodo sets only DOPPLER_TOKEN.
 FROM node:22-slim
 
 WORKDIR /app

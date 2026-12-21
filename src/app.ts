@@ -13,7 +13,7 @@
  *   POST /ops/list-services
  *
  * NOTHING here needs public ingress — the tool initiates all upstream
- * connections itself (the hadrontool-pdf/mcp deployment shape, not
+ * connections itself (the amatool-pdf/mcp deployment shape, not
  * ms-exchange's).
  */
 import express, { type ErrorRequestHandler, type Express } from 'express';
@@ -64,7 +64,7 @@ export function createApp(): Express {
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-home-assistant',
+      name: 'amatool-home-assistant',
       version: VERSION,
       operations: [
         'call-service',

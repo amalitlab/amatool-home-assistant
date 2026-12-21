@@ -1,11 +1,11 @@
 /**
  * Environment configuration, validated once at import time (the
- * hadrontool-pdf / hadrontool-mcp posture): fail LOUD at boot in
+ * amatool-pdf / amatool-mcp posture): fail LOUD at boot in
  * production for anything the service cannot safely run without; degrade
  * gracefully in development. This tool is STATELESS — no database, no
  * encryption keys, no per-connection state. Everything it needs to reach
  * a Home Assistant instance (base URL + long-lived access token) arrives
- * on each request from hadron-server, which owns the registry and has
+ * on each request from amalit-server, which owns the registry and has
  * already authorized the call.
  */
 import 'dotenv/config';
@@ -72,7 +72,7 @@ export const config = {
  * unless this flag is set. Read dynamically (not frozen at import) so
  * tests can exercise both sides. UNLIKE the mcp conduit, flipping this ON
  * is a SUPPORTED production posture for self-hosted deployments where
- * Hadron runs on the same LAN as Home Assistant — the hosted platform
+ * Amalit runs on the same LAN as Home Assistant — the hosted platform
  * must leave it unset (the tool shares a Docker network with internal
  * services, and a registered URL must never become a probe into them).
  */

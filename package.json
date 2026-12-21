@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-home-assistant",
+  "name": "@amalit/amatool-home-assistant",
   "version": "0.1.0",
-  "description": "Hadron Home Assistant capability tool — a stateless bridge that lets hadron-server's headless runs call the Home Assistant REST API (services, states, templates, events). Core owns identity, governance, and secrets; this tool only speaks HA.",
+  "description": "Amalit Home Assistant capability tool — a stateless bridge that lets amalit-server's headless runs call the Home Assistant REST API (services, states, templates, events). Core owns identity, governance, and secrets; this tool only speaks HA.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {

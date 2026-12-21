@@ -1,5 +1,5 @@
 /**
- * Typed error catalog — the tool's public contract. hadron-server's
+ * Typed error catalog — the tool's public contract. amalit-server's
  * haToolClient passes these codes through to GraphQL extensions /
  * run-hop failures verbatim, so their meanings must stay stable. New
  * codes may be added; existing ones never change meaning.

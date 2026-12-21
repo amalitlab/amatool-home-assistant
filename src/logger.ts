@@ -6,10 +6,10 @@
 
 /** Log an informational line. */
 export function logInfo(msg: string, ...args: unknown[]): void {
-  console.log(`[hadrontool-home-assistant] ${msg}`, ...args);
+  console.log(`[amatool-home-assistant] ${msg}`, ...args);
 }
 
 /** Log an error line. */
 export function logError(msg: string, ...args: unknown[]): void {
-  console.error(`[hadrontool-home-assistant] ${msg}`, ...args);
+  console.error(`[amatool-home-assistant] ${msg}`, ...args);
 }
