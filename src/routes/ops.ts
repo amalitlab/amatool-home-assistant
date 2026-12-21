@@ -9,7 +9,7 @@
  *   POST /ops/fire-event       { baseUrl, accessToken, eventType, eventData? }
  *   POST /ops/list-services    { baseUrl, accessToken, domain? }
  *
- * No authorization happens here — hadron-server has already walked the
+ * No authorization happens here — amalit-server has already walked the
  * policy chain and decrypted the registered access token before calling
  * (cor:int:030:01, the Hadron-blind capability-tool boundary). This tool
  * validates SHAPE and enforces the network policy, nothing tenant-aware.
